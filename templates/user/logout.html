@@ -1,0 +1,14 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}
+	Logout-Page
+{% endblock %}
+
+{% block body %}
+	<div class="post-section">
+        <h2>YOU HAVE BEEN LOGOUT NOW SUCCESSFULLY!!!</h2>
+        <h3 style="background-color: darkblue; padding: 5px; font-weight: bold; color: white; ">Thank you for visiting this <i>~blog website!!</i></h3>
+        <br>
+        <h5 style="font-family: arial black;">Do you want visit again, click <a href="{% url 'login-page' %}" class="btn btn-primary btn-sm">login</a> </h5>
+    </div>
+{% endblock %}

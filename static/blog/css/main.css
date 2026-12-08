@@ -1,0 +1,64 @@
+body{
+   background-color:green;
+   margin-bottom: 100px;
+   margin-top: 100px;
+}
+
+.post-section{
+    color:red;
+    background-color: white;
+    padding: 30px;
+    margin-bottom: 20px;
+    border: 5px solid  black ;
+    border-radius: 30px;
+}
+
+.post-section:hover{
+    background-color: yellow;
+}
+
+.post-section p {
+    color: darkblue;
+    font-weight: bold;
+}
+
+
+#footer_id{
+    background-color: black;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+.form-class label{
+    color: red;
+    font-family: Verdana;
+    font-weight: bold;
+}
+
+
+hr{
+    background-color: red;
+    padding: 3px;
+}
+
+#create_form label {
+    color: red;
+    font-family: Verdana;
+    font-weight: bold;
+}
+
+
+#register_form label{
+    color: black;
+    font-family: Verdana;
+    font-weight: bold;
+}
+
+.post-title a{
+color: black;
+font-weight: bold;
+}

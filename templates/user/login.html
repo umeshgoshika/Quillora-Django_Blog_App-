@@ -1,0 +1,23 @@
+
+{% extends 'blog/base.html' %}
+
+{% load crispy_forms_filters %}
+
+{% block title %}
+	Login-Page
+{% endblock %}
+
+{% block body %}
+	<div class="post-section">
+        <form method="POST" class="form-class">
+            {% csrf_token %}
+            <h2 style="color: black; font-family: verdana; font-weight: bold;">Login Now</h2>
+            <hr>
+            {{ form|crispy }}
+            <div>
+                <input type="submit" value="Login" class="form-control bg-dark text-white">
+            </div>
+        </form>
+
+    </div>
+{% endblock %}

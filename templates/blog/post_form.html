@@ -1,0 +1,24 @@
+
+{% extends 'blog/base.html' %}
+
+{% load crispy_forms_filters %}
+
+{% block title %}
+	Post-Page
+{% endblock %}
+
+{% block body %}
+	<div class="post-section">
+        <form method="POST" id="create_form"
+         style="font-weight: bold; font-family:verdana; color: black;">
+            {% csrf_token %}
+            <h2 style="color: black;">NEW POST</h2>
+            <hr>
+            {{ form|crispy }}
+            <div>
+                <input type="submit" value="Post-Send" class="form-control bg-dark text-white">
+            </div>
+        </form>
+
+    </div>
+{% endblock %}

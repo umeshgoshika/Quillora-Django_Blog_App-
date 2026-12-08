@@ -1,0 +1,46 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}
+Detail-Post-Page
+{% endblock %}
+
+{% block body %}
+
+{% if post %}
+<div class="post-section">
+    <div class="row">
+        <div class="col-md-2">
+            <img src="{{ post.author.profile.image.url }}"
+                 class="img-fluid rounded-circle"
+                 alt="no-image"
+                 style="width: 100px; height: 100px;">
+        </div>
+
+        <div class="col-md-8 mt-4">
+            <b class="me-5">
+                <a href="{% url 'user-posts' post.author %}">{{ post.author }}</a>
+            </b>
+            <b>{{ post.date_posted }}</b>
+        </div>
+    </div>
+
+    <hr>
+    {% if request.user == post.author %}
+    <div>
+        <a href="{% url 'post-update' post.id %}"
+           class="btn btn-success btn-sm">update</a>
+
+        <a href="{% url 'post-delete' post.id %}"
+           class="btn btn-danger btn-sm">delete</a>
+    </div>
+    {% endif %}
+
+    <h1 class="post-title"><a href="">{{ post.title }}</a></h1>
+    <p>{{ post.content }}</p>
+</div>
+
+{% else %}
+    <h1>Post Not Found</h1>
+{% endif %}
+
+{% endblock %}

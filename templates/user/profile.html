@@ -1,0 +1,37 @@
+
+{% extends 'blog/base.html' %}
+
+{% load crispy_forms_filters %}
+
+{% block title %}
+	Profile-Page
+{% endblock %}
+
+{% block body %}
+    <div class="post-section" style="font-weight: bold; font-family: verdana; color: black;" >
+        {% if request.user.is_authenticated %}
+            <div class="row">
+                <div class="col-md-2">
+                    <img src="{{ request.user.profile.image.url }}"
+                         class="img-fluid rounded-circle " alt="no-image" style="width: 100px; height: 100px;">
+                </div>
+                <div class="col-md-8">
+                    <h1>{{ user.username }}</h1>
+                    <h2>{{ user.email }}</h2>
+                </div>
+            </div>
+            <hr>
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ u_form|crispy }}
+            {{ p_form|crispy }}
+            <div>
+                <input type="submit" value="Profile-Update"
+                       class="form-control bg-dark text-white ">
+            </div>
+        </form>
+        {% else %}
+            <h1>No Profile Found!!</h1>
+        {% endif %}
+    </div>
+{% endblock %}
